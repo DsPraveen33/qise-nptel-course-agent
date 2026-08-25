@@ -1,0 +1,1170 @@
+Yes. Your original prompt is already detailed, but it can be made **much stronger for an AI coding agent** by removing repetition, making the architecture explicit, defining state transitions, improving selector fallback logic, and adding a **validation/testing requirement**.
+
+I kept the important safety constraints from your original prompt, especially **manual login, no CAPTCHA bypass, no fake watch time, no API manipulation, and no false completion**. 
+
+### Improved prompt
+
+```text
+BUILD A COMPLETE PRODUCTION-QUALITY PYTHON PLAYWRIGHT COURSE AUTOMATION AGENT
+
+You are an expert Python automation engineer specializing in Playwright, browser automation, resilient state machines, error recovery, and maintainable Windows applications.
+
+Build a COMPLETE, RUNNABLE, MODULAR Python 3.11+ project that automates repetitive navigation through my online course website using ONLY normal browser/UI interactions.
+
+IMPORTANT:
+Do NOT give me pseudocode.
+Do NOT give me partial files.
+Do NOT omit implementation details.
+Generate the complete project with all required files and working Python code.
+
+==================================================
+1. PROJECT OBJECTIVE
+==================================================
+
+I have an online course containing approximately 76 lessons.
+
+The agent must automate the repetitive navigation workflow:
+
+1. Open the course website.
+2. Allow me to log in manually.
+3. Detect the currently selected lesson.
+4. Detect the course structure and available lessons.
+5. Open/start the current lesson video normally.
+6. Wait for genuine natural video completion.
+7. Detect when the website's "Complete and Continue" action becomes available.
+8. Click the completion action through the normal UI.
+9. Verify that the website actually moved to the next lesson or otherwise confirmed completion.
+10. Save progress immediately after confirmed completion.
+11. Continue until all available lessons are completed.
+12. Automatically recover from temporary failures.
+13. Pause for manual intervention when required.
+14. Resume from the last CONFIRMED lesson after interruption, crash, logout, or restart.
+
+The agent must behave like a careful human using the website normally.
+
+==================================================
+2. NON-NEGOTIABLE COURSE AND SAFETY RULES
+==================================================
+
+The automation MUST NOT:
+
+- Request my password.
+- Store my password.
+- Read or expose my password.
+- Automatically enter credentials.
+- Bypass authentication.
+- Bypass CAPTCHA.
+- Solve CAPTCHA automatically.
+- Modify server-side completion records.
+- Call hidden/internal APIs to mark lessons complete.
+- Manipulate network requests to fake completion.
+- Fake video watch time.
+- Seek directly to the end of a required video.
+- Change the playback position to simulate watching.
+- Inject fake completion events.
+- Modify browser/network state to bypass course requirements.
+- Automatically answer quizzes or assessments.
+- Skip required assessments.
+- Claim a lesson is completed without website confirmation.
+- Automatically skip an uncompleted lesson.
+
+ONLY normal browser interaction is allowed.
+
+If the website requires human action, PAUSE and wait for me.
+
+==================================================
+3. TECHNOLOGY STACK
+==================================================
+
+Use:
+
+- Python 3.11+
+- Playwright
+- Chromium
+- Windows 10/11 compatibility
+- Headed browser by default
+- Modular Python architecture
+- JSON progress storage
+- Python logging
+- pathlib
+- dataclasses where useful
+- typing/type hints
+- standard library wherever possible
+
+Browser configuration:
+
+HEADLESS = False
+
+The browser must remain visible so I can observe and manually interact with it.
+
+==================================================
+4. PROJECT STRUCTURE
+==================================================
+
+Create:
+
+qise_course_agent/
+│
+├── main.py
+├── config.py
+├── browser_manager.py
+├── lesson_manager.py
+├── video_manager.py
+├── completion_manager.py
+├── recovery_manager.py
+├── progress_manager.py
+├── logger.py
+├── selectors.py
+├── models.py
+├── requirements.txt
+├── README.md
+├── progress.json
+├── errors.log
+│
+├── screenshots/
+│   ├── lessons/
+│   └── errors/
+│
+└── logs/
+    └── agent.log
+
+Every Python file must contain complete executable implementation.
+
+Do not create unnecessary dependencies.
+
+==================================================
+5. CONFIGURATION
+==================================================
+
+Create config.py.
+
+Include configurable values such as:
+
+COURSE_URL = "YOUR_COURSE_URL"
+
+EXPECTED_TOTAL_LESSONS = 76
+
+HEADLESS = False
+
+DEBUG_MODE = True
+
+MAX_RETRIES = 3
+
+RETRY_DELAYS = [10, 20, 40]
+
+PAGE_TIMEOUT = 30000
+
+VIDEO_CHECK_INTERVAL = 5
+
+MAX_SESSION_TIME = 8 * 60 * 60
+
+SCREENSHOT_ON_SUCCESS = True
+
+SCREENSHOT_ON_ERROR = True
+
+PERSISTENT_PROFILE = True
+
+Never place usernames, passwords, tokens, cookies, or secrets in config.py.
+
+==================================================
+6. DATA MODELS
+==================================================
+
+Create models.py.
+
+Define clear data structures where useful, for example:
+
+Lesson
+- number
+- title
+- chapter
+- url
+- completed
+- status
+
+ProgressState
+- total_lessons
+- last_confirmed_lesson
+- completed_lessons
+- current_lesson
+- status
+- last_url
+- updated_at
+
+Error information should contain:
+
+- lesson number
+- error type
+- error message
+- URL
+- timestamp
+- retry count
+
+Use dataclasses when appropriate.
+
+==================================================
+7. BROWSER MANAGEMENT
+==================================================
+
+Create browser_manager.py.
+
+Responsibilities:
+
+- Launch Chromium visibly.
+- Optionally use a persistent browser profile.
+- Navigate to COURSE_URL.
+- Maintain browser/page/context references safely.
+- Detect browser/page crashes.
+- Detect navigation timeout.
+- Detect temporary network failures.
+- Take screenshots when required.
+- Keep the browser open during manual intervention.
+
+Manual login workflow:
+
+If login is not detected, display:
+
+==================================================
+LOGIN REQUIRED
+
+Please log in manually in the browser.
+
+Do NOT provide your password to the program.
+
+After login is complete, return to the terminal and press ENTER.
+==================================================
+
+After ENTER:
+
+1. Verify that login actually succeeded.
+2. If login succeeded, continue.
+3. If login failed, remain paused.
+4. Never automatically enter credentials.
+
+==================================================
+8. LESSON DETECTION
+==================================================
+
+Create lesson_manager.py.
+
+The system must dynamically detect:
+
+- Current lesson number
+- Current lesson title
+- Current chapter
+- Available lessons
+- Completed lessons if visible
+- Next lesson
+- Total available lessons
+
+IMPORTANT:
+
+Do not blindly assume there are exactly 76 lessons.
+
+EXPECTED_TOTAL_LESSONS = 76 is only an initial expectation.
+
+If the website reports another number, prefer the website's actual course structure.
+
+Use robust selectors.
+
+Selector priority:
+
+1. get_by_role()
+2. get_by_label()
+3. get_by_text()
+4. stable data attributes
+5. semantic CSS selectors
+6. XPath only when necessary
+
+Avoid fragile generated selectors such as:
+
+div:nth-child(...)
+._abc123...
+random framework-generated class names
+
+All important selectors must be centralized in selectors.py.
+
+==================================================
+9. SELECTOR FALLBACK SYSTEM
+==================================================
+
+Create selectors.py.
+
+Define configurable selector candidates for:
+
+- Login indicator
+- Course container
+- Lesson list
+- Current lesson
+- Lesson title
+- Lesson number
+- Video element
+- Play button
+- Video status
+- Complete and Continue button
+- Next lesson
+- Quiz
+- CAPTCHA
+- Login expiration
+- Error page
+
+Where practical, allow multiple selector candidates.
+
+Example concept:
+
+VIDEO_SELECTORS = [
+    "video",
+    '[data-testid="video"]'
+]
+
+The code should try selectors safely instead of immediately crashing when one selector changes.
+
+Add comments explaining how to update selectors if QISe changes its UI.
+
+==================================================
+10. VIDEO MANAGEMENT
+==================================================
+
+Create video_manager.py.
+
+The video workflow must be:
+
+1. Locate the video.
+2. Confirm the video exists.
+3. Start playback using normal UI interaction when required.
+4. Confirm playback started.
+5. Monitor natural playback.
+6. Detect duration/currentTime when legitimately exposed by the page.
+7. Wait until the video naturally reaches completion.
+8. Confirm playback has genuinely ended.
+9. Return success only when natural completion is verified.
+
+Never:
+
+- Seek to the end.
+- Modify currentTime.
+- Accelerate playback.
+- Fake playback events.
+- Inject completion events.
+- Modify network traffic.
+- Modify server state.
+
+If video duration/progress is not accessible through normal page behavior, use a conservative waiting strategy.
+
+Do not claim completion merely because a timer expired.
+
+Example logs:
+
+[INFO] Lesson 12/76
+[INFO] Video located
+[INFO] Video playback started
+[INFO] Video progress: 25%
+[INFO] Video progress: 50%
+[INFO] Video progress: 75%
+[INFO] Video reached natural end
+[SUCCESS] Video completed
+
+==================================================
+11. VIDEO FAILURE HANDLING
+==================================================
+
+Detect:
+
+- Video not found
+- Video failed to load
+- Playback did not start
+- Playback unexpectedly stopped
+- Media error
+- Page became unresponsive
+- Network failure
+
+Recover temporary failures automatically.
+
+For example:
+
+Attempt 1 → wait 10 seconds
+Attempt 2 → wait 20 seconds
+Attempt 3 → wait 40 seconds
+
+After MAX_RETRIES:
+
+PAUSE.
+
+Never skip the lesson automatically.
+
+==================================================
+12. COMPLETION MANAGEMENT
+==================================================
+
+Create completion_manager.py.
+
+A lesson can ONLY become completed after ALL conditions are satisfied:
+
+Condition 1:
+The video naturally completed.
+
+AND
+
+Condition 2:
+The website's completion action became available.
+
+AND
+
+Condition 3:
+The completion action was clicked successfully.
+
+AND
+
+Condition 4:
+The website changed state.
+
+AND
+
+Condition 5:
+The next lesson loaded OR the website explicitly confirmed completion.
+
+Only then:
+
+completed = True
+
+and save progress.
+
+Workflow:
+
+[INFO] Video completed
+[INFO] Searching for Complete and Continue
+[INFO] Completion button detected
+[INFO] Completion button enabled
+[INFO] Clicking completion button
+[INFO] Waiting for lesson transition
+[SUCCESS] Lesson 12 confirmed completed
+[INFO] Loading Lesson 13
+
+If the button is missing:
+
+- Wait.
+- Re-check.
+- Retry.
+- Verify page state.
+- Trigger recovery if still unavailable.
+
+Never mark the lesson complete without confirmation.
+
+==================================================
+13. PROGRESS MANAGEMENT
+==================================================
+
+Create progress_manager.py.
+
+Use progress.json.
+
+Example:
+
+{
+    "total_lessons": 76,
+    "last_confirmed_lesson": 12,
+    "completed_lessons": [
+        1, 2, 3, 4, 5,
+        6, 7, 8, 9, 10,
+        11, 12
+    ],
+    "current_lesson": 13,
+    "status": "running",
+    "last_url": "",
+    "updated_at": ""
+}
+
+Save progress immediately after every confirmed lesson.
+
+Use atomic file writes where practical so Ctrl+C or crashes do not corrupt progress.json.
+
+Never remove previously confirmed lessons.
+
+==================================================
+14. RESUME SYSTEM
+==================================================
+
+At startup:
+
+1. Load progress.json.
+2. Validate the file.
+3. Detect the last confirmed lesson.
+4. Determine the next lesson.
+5. Ask:
+
+Previous progress found.
+
+Last confirmed lesson: 12
+
+Resume from Lesson 13?
+
+[Y] Resume
+[R] Restart
+[Q] Quit
+
+If Resume:
+
+Continue from the appropriate lesson.
+
+If Restart:
+
+Confirm before resetting progress.
+
+Never erase progress accidentally.
+
+==================================================
+15. ERROR RECOVERY
+==================================================
+
+Create recovery_manager.py.
+
+For every exception/error:
+
+1. Save current progress.
+2. Record lesson number.
+3. Record URL.
+4. Record timestamp.
+5. Record exception/error type.
+6. Record retry attempt.
+7. Take an error screenshot.
+8. Retry if recoverable.
+9. Pause if manual intervention is required.
+
+Retry delays:
+
+Attempt 1 → 10 seconds
+Attempt 2 → 20 seconds
+Attempt 3 → 40 seconds
+
+After all retries fail:
+
+==================================================
+AUTOMATION PAUSED
+
+Lesson: 23/76
+Reason: Video failed to load
+
+Please fix the problem manually in the browser.
+
+ENTER = Retry
+S = Skip ONLY if the website confirms the lesson is already completed
+Q = Quit
+==================================================
+
+The program must NOT allow S to skip an unconfirmed lesson.
+
+==================================================
+16. ERROR CLASSIFICATION
+==================================================
+
+Classify errors into:
+
+RECOVERABLE:
+- Temporary network failure
+- Navigation timeout
+- Temporary server error
+- Video loading failure
+- Temporary missing element
+- Browser/page transient failure
+
+MANUAL_INTERVENTION_REQUIRED:
+- CAPTCHA
+- Login expiration
+- Required quiz
+- Required assessment
+- Unexpected security challenge
+- Website asks for user interaction
+- Unknown page state
+
+FATAL:
+- Corrupted configuration
+- Invalid progress file that cannot be recovered
+- Missing required Python dependency
+- Unsupported browser/runtime failure
+
+Recoverable errors → retry.
+
+Manual errors → pause.
+
+Fatal errors → save state and exit safely.
+
+==================================================
+17. CAPTCHA HANDLING
+==================================================
+
+If CAPTCHA is detected:
+
+Immediately pause.
+
+Display:
+
+==================================================
+CAPTCHA DETECTED
+
+Please complete the CAPTCHA manually in the browser.
+
+Press ENTER after completing it.
+==================================================
+
+Do NOT:
+
+- Solve it automatically.
+- Attempt to bypass it.
+- Use external CAPTCHA-solving services.
+- Manipulate browser/network state.
+
+After ENTER:
+
+Verify the page state and continue.
+
+==================================================
+18. QUIZ / ASSESSMENT HANDLING
+==================================================
+
+If a quiz or assessment is detected:
+
+Pause.
+
+Display:
+
+==================================================
+MANUAL ACTION REQUIRED
+
+A quiz or assessment was detected.
+
+Please complete it manually in the browser.
+
+Press ENTER after completion.
+==================================================
+
+Do not answer questions automatically.
+
+After ENTER:
+
+Verify that the website accepted the assessment and continue normally.
+
+==================================================
+19. LOGIN EXPIRATION
+==================================================
+
+If the session expires:
+
+1. Pause automation.
+2. Keep browser open.
+3. Ask me to log in manually.
+4. Wait for ENTER.
+5. Verify login.
+6. Return to the last confirmed lesson.
+7. Continue.
+
+Never store credentials.
+
+==================================================
+20. LESSON STATE MACHINE
+==================================================
+
+Implement the workflow as a clear state machine.
+
+Suggested states:
+
+STARTING
+LOGIN_REQUIRED
+READY
+DETECTING_LESSON
+LOADING_LESSON
+STARTING_VIDEO
+PLAYING_VIDEO
+VIDEO_COMPLETED
+WAITING_FOR_COMPLETION
+COMPLETING_LESSON
+VERIFYING_COMPLETION
+LOADING_NEXT_LESSON
+PAUSED_MANUAL_ACTION
+RECOVERING
+SESSION_LIMIT_REACHED
+COURSE_COMPLETED
+STOPPED
+ERROR
+
+Do not mark progress during intermediate states.
+
+Only transition to COMPLETED after explicit website confirmation.
+
+==================================================
+21. MAIN PROGRAM
+==================================================
+
+Create main.py.
+
+It must coordinate:
+
+BrowserManager
+LessonManager
+VideoManager
+CompletionManager
+RecoveryManager
+ProgressManager
+Logger
+
+Main workflow:
+
+START
+ ↓
+Load progress
+ ↓
+Validate configuration
+ ↓
+Launch browser
+ ↓
+Open course
+ ↓
+Check login
+ ↓
+Manual login if necessary
+ ↓
+Detect course structure
+ ↓
+Detect current lesson
+ ↓
+Load/resume correct lesson
+ ↓
+Locate video
+ ↓
+Start video normally
+ ↓
+Monitor natural playback
+ ↓
+Verify natural completion
+ ↓
+Find completion button
+ ↓
+Click completion action
+ ↓
+Verify completion
+ ↓
+Save progress
+ ↓
+Detect next lesson
+ ↓
+Repeat
+ ↓
+All lessons confirmed
+ ↓
+Save final state
+ ↓
+Display summary
+
+==================================================
+22. SESSION TIME LIMIT
+==================================================
+
+Implement:
+
+MAX_SESSION_TIME = 8 * 60 * 60
+
+When the limit is reached:
+
+- Do not start another lesson.
+- Save confirmed progress.
+- Safely close the browser.
+- Log the shutdown reason.
+
+Display:
+
+Session time limit reached.
+Confirmed progress has been saved.
+Run the agent again to continue.
+
+Never interrupt the state in a way that falsely marks a lesson complete.
+
+==================================================
+23. CTRL+C / SAFE SHUTDOWN
+==================================================
+
+Handle KeyboardInterrupt safely.
+
+When Ctrl+C is pressed:
+
+1. Stop new actions.
+2. Save confirmed progress.
+3. Write shutdown reason to logs.
+4. Close browser/context safely.
+5. Exit cleanly.
+6. Never corrupt progress.json.
+
+If a lesson was only partially completed, do NOT mark it complete.
+
+==================================================
+24. SCREENSHOTS
+==================================================
+
+Create:
+
+screenshots/
+├── lessons/
+└── errors/
+
+Successful lesson screenshot:
+
+screenshots/lessons/lesson_001.png
+
+Error screenshot:
+
+screenshots/errors/error_lesson_023.png
+
+Use zero-padded lesson numbers.
+
+Take screenshots:
+
+- After successful completion when enabled.
+- On recoverable failure if useful.
+- On manual intervention.
+- On unexpected page state.
+- Before fatal shutdown.
+
+==================================================
+25. LOGGING
+==================================================
+
+Create logger.py.
+
+Write to:
+
+logs/agent.log
+
+Also display useful terminal output.
+
+Use Python logging.
+
+Example:
+
+[13:20:01] [INFO] Browser started
+[13:20:04] [INFO] Login detected
+[13:20:07] [INFO] Current lesson: 1/76
+[13:20:08] [INFO] Video located
+[13:20:09] [INFO] Video started
+[13:25:10] [INFO] Video completed naturally
+[13:25:12] [INFO] Completion button detected
+[13:25:14] [SUCCESS] Lesson 1 confirmed completed
+[13:25:16] [INFO] Loading lesson 2
+
+Include timestamps and useful context.
+
+==================================================
+26. DEBUG MODE
+==================================================
+
+When:
+
+DEBUG_MODE = True
+
+Enable:
+
+- More detailed logs.
+- Current URL logging.
+- Detected lesson information.
+- Current title.
+- Detected buttons.
+- Selector attempts.
+- Video state.
+- Screenshots.
+- Browser remains open after unexpected errors.
+
+When:
+
+DEBUG_MODE = False
+
+Use concise logs.
+
+==================================================
+27. COMPLETION VERIFICATION
+==================================================
+
+THIS IS THE MOST IMPORTANT LOGIC.
+
+Never assume:
+
+video ended = lesson completed
+
+The only valid completion sequence is:
+
+VIDEO NATURALLY ENDS
+        ↓
+WEBSITE COMPLETION ACTION AVAILABLE
+        ↓
+COMPLETION ACTION EXECUTED
+        ↓
+WEBSITE STATE CHANGES
+        ↓
+NEXT LESSON LOADS OR WEBSITE CONFIRMS COMPLETION
+        ↓
+LESSON MARKED COMPLETED
+        ↓
+PROGRESS SAVED
+
+If any step fails:
+
+DO NOT mark completed.
+
+==================================================
+28. COURSE COMPLETION
+==================================================
+
+When all available lessons have been confirmed:
+
+Display:
+
+========================================
+COURSE COMPLETION FINISHED
+========================================
+
+Total lessons: 76
+Completed: 76
+Failed: 0
+Skipped: 0
+Status: COMPLETE
+
+========================================
+
+The actual values must be calculated dynamically.
+
+Save:
+
+{
+    "status": "complete"
+}
+
+along with the complete progress information.
+
+==================================================
+29. REQUIREMENTS.TXT
+==================================================
+
+Generate requirements.txt containing only required third-party dependencies.
+
+At minimum include the appropriate Playwright dependency.
+
+Do not add unnecessary packages.
+
+==================================================
+30. README.MD
+==================================================
+
+Create a complete Windows-focused README.
+
+Include:
+
+1. Project overview
+2. Requirements
+3. Python installation
+4. Virtual environment creation
+5. Virtual environment activation
+6. Dependency installation
+7. Playwright Chromium installation
+8. COURSE_URL configuration
+9. First startup
+10. Manual login procedure
+11. Resume procedure
+12. Restart procedure
+13. Debug mode
+14. Selector customization
+15. Screenshot locations
+16. Log locations
+17. Error recovery
+18. CAPTCHA handling
+19. Quiz handling
+20. Session limit
+21. Safe shutdown
+22. Troubleshooting
+23. Common selector problems
+24. How to update selectors after a website UI change
+
+Windows commands:
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+python -m playwright install chromium
+
+python main.py
+
+==================================================
+31. CODE QUALITY
+==================================================
+
+Every Python file must have:
+
+- Type hints
+- Docstrings
+- Clear class names
+- Clear function names
+- Modular responsibilities
+- Exception handling
+- Logging
+- Maintainable code
+- Windows compatibility
+
+Avoid:
+
+- Global mutable state where unnecessary
+- Giant functions
+- Giant hard-coded selectors
+- Duplicate logic
+- Unnecessary dependencies
+- Credentials
+- Fake completion logic
+- API/network manipulation
+- Obfuscated code
+
+Use clean architecture and separation of concerns.
+
+==================================================
+32. CONFIGURATION VALIDATION
+==================================================
+
+Before starting automation:
+
+Validate:
+
+- Python version
+- COURSE_URL
+- configuration values
+- progress.json
+- required directories
+- Playwright availability
+
+If configuration is invalid:
+
+Display a clear error and exit safely.
+
+==================================================
+33. PROGRESS FILE ROBUSTNESS
+==================================================
+
+The progress system must tolerate:
+
+- Missing progress.json
+- Empty progress.json
+- Corrupted JSON
+- Interrupted writes
+- Duplicate lesson numbers
+- Invalid lesson numbers
+
+If progress.json is corrupted:
+
+1. Preserve the original file.
+2. Create a backup.
+3. Attempt safe recovery if possible.
+4. Ask the user before resetting progress.
+
+Never silently destroy progress.
+
+==================================================
+34. TESTING / VALIDATION
+==================================================
+
+Before claiming the project is ready:
+
+Check EVERY Python file for:
+
+- Syntax errors
+- Import errors
+- Missing functions
+- Missing classes
+- Circular imports
+- Invalid paths
+- Incorrect Playwright API usage
+- Undefined variables
+- Incorrect indentation
+- Invalid JSON
+- Invalid requirements.txt
+
+Perform static validation.
+
+If possible, run:
+
+python -m compileall .
+
+Also validate that all imports resolve.
+
+Do not claim that the real QISe website selectors work unless they have actually been verified against the website.
+
+Clearly identify selectors that are placeholders and explain how to update them.
+
+==================================================
+35. IMPORTANT WEBSITE-SPECIFIC LIMITATION
+==================================================
+
+The actual QISe website DOM/selectors are not provided.
+
+Therefore:
+
+- Build the automation framework completely.
+- Use configurable selector candidates.
+- Do not invent supposedly verified QISe selectors.
+- Clearly mark website-specific selectors as configurable placeholders where necessary.
+- Make selector debugging easy.
+- Do not pretend the agent has been tested against the live website unless it actually has.
+
+==================================================
+36. FINAL OUTPUT REQUIREMENT
+==================================================
+
+After generating the complete project:
+
+1. Show the complete project tree.
+2. Provide every file's complete contents.
+3. Explain the architecture.
+4. Explain how the state machine works.
+5. Explain manual login.
+6. Explain natural video completion detection.
+7. Explain completion verification.
+8. Explain progress persistence.
+9. Explain resume behavior.
+10. Explain CAPTCHA handling.
+11. Explain quiz handling.
+12. Explain error recovery.
+13. Explain screenshots.
+14. Explain logging.
+15. Explain selector customization.
+16. Explain Windows installation.
+17. Explain how to run.
+18. Explain how to stop safely.
+19. Explain how to troubleshoot.
+20. Identify any website-specific selectors that must be configured.
+
+MOST IMPORTANT:
+
+Do not provide pseudocode.
+
+Do not provide incomplete code.
+
+Do not omit files.
+
+Do not claim website-specific functionality has been verified when it has not.
+
+Generate clean, executable Python code that can be copied into the project structure and run locally on Windows.
+
+Before finalizing, perform a syntax/import consistency check and fix all issues you can detect.
+```
+
+### What I improved
+
+The biggest improvements are:
+
+* **Added `models.py`** for clean data structures.
+* Added a proper **state machine**, instead of relying only on a linear workflow.
+* Added **selector fallback logic** so a small UI change doesn't immediately break the agent.
+* Added **configuration validation** before automation starts.
+* Added **atomic/safer progress handling** and corrupted `progress.json` recovery.
+* Added explicit **error classification**: recoverable vs manual vs fatal.
+* Added stronger **completion verification** so video completion alone never means course completion.
+* Added a **website-specific limitation**: because the actual QISe DOM isn't supplied, the AI must not invent verified selectors.
+* Added a **testing/validation phase** requiring syntax/import checks.
+* Made the prompt tell the coding AI exactly what it must **not claim**.
+* Preserved your original requirement that CAPTCHA, quizzes, login, and other human-required actions pause the agent rather than being bypassed. 
+
+This version is much better suited for pasting into **Claude Code, Gemini/Google AI Studio, Cursor, Windsurf, or another coding agent** because it tells the AI not just *what features to make*, but also **how the components should interact and how it should validate its own output**.

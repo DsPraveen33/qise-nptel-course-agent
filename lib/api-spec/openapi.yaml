@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: course
+    description: Course learning workspace
 paths:
   /healthz:
     get:
@@ -24,6 +26,123 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /course/overview:
+    get:
+      operationId: getCourseOverview
+      tags: [course]
+      summary: Get course workspace overview
+      responses:
+        "200":
+          description: Course overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseOverview"
+  /course/lessons:
+    get:
+      operationId: listLessons
+      tags: [course]
+      summary: List lessons
+      responses:
+        "200":
+          description: Lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lesson"
+  /course/lessons/{lessonId}:
+    get:
+      operationId: getLesson
+      tags: [course]
+      summary: Get lesson detail
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Lesson detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonDetail"
+        "404":
+          description: Lesson not found
+  /course/topics:
+    get:
+      operationId: listTopics
+      tags: [course]
+      summary: List course topics
+      responses:
+        "200":
+          description: Topics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Topic"
+  /course/questions:
+    get:
+      operationId: listQuestions
+      tags: [course]
+      summary: List practice questions
+      parameters:
+        - name: lessonId
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: number
+            default: 20
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: Practice questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Question"
+  /course/automation:
+    get:
+      operationId: getAutomationStatus
+      tags: [course]
+      summary: Get automation status
+      responses:
+        "200":
+          description: Automation status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutomationStatus"
+    post:
+      operationId: updateAutomation
+      tags: [course]
+      summary: Start or pause safe automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AutomationUpdate"
+      responses:
+        "200":
+          description: Updated automation status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutomationStatus"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +152,98 @@ components:
           type: string
       required:
         - status
+    Lesson:
+      type: object
+      required: [id, number, title, chapter, durationMinutes, status, progress]
+      properties:
+        id: { type: number }
+        number: { type: number }
+        title: { type: string }
+        chapter: { type: string }
+        durationMinutes: { type: number }
+        status: { type: string, enum: [completed, in_progress, locked, available] }
+        progress: { type: number, minimum: 0, maximum: 100 }
+    LessonDetail:
+      allOf:
+        - $ref: "#/components/schemas/Lesson"
+        - type: object
+          required: [summary, concepts, transcriptAvailable, lastActivity]
+          properties:
+            summary: { type: string }
+            concepts:
+              type: array
+              items: { type: string }
+            transcriptAvailable: { type: boolean }
+            lastActivity: { type: ["string", "null"], format: date-time }
+    Topic:
+      type: object
+      required: [name, lessonCount, mastery, trend]
+      properties:
+        name: { type: string }
+        lessonCount: { type: number }
+        mastery: { type: number, minimum: 0, maximum: 100 }
+        trend: { type: string, enum: [up, flat, down] }
+    Question:
+      type: object
+      required: [id, lessonId, type, difficulty, prompt, answer, explanation, source]
+      properties:
+        id: { type: string }
+        lessonId: { type: number }
+        type: { type: string }
+        difficulty: { type: number, minimum: 1, maximum: 5 }
+        prompt: { type: string }
+        answer: { type: string }
+        explanation: { type: string }
+        source: { type: string }
+        options:
+          type: array
+          items: { type: string }
+    AutomationStatus:
+      type: object
+      required: [state, lessonNumber, totalLessons, message, lastConfirmedAt, selectorsReady]
+      properties:
+        state: { type: string, enum: [paused, running, manual_action, complete] }
+        lessonNumber: { type: number }
+        totalLessons: { type: number }
+        message: { type: string }
+        lastConfirmedAt: { type: ["string", "null"], format: date-time }
+        selectorsReady: { type: boolean }
+    AutomationUpdate:
+      type: object
+      required: [action]
+      properties:
+        action: { type: string, enum: [start, pause] }
+    CourseOverview:
+      type: object
+      required: [courseTitle, instructor, totalLessons, completedLessons, inProgressLesson, studyMinutes, mastery, recentActivity, chapterProgress]
+      properties:
+        courseTitle: { type: string }
+        instructor: { type: string }
+        totalLessons: { type: number }
+        completedLessons: { type: number }
+        inProgressLesson: { type: number }
+        studyMinutes: { type: number }
+        mastery: { type: number, minimum: 0, maximum: 100 }
+        recentActivity:
+          type: array
+          items: { $ref: "#/components/schemas/Activity" }
+        chapterProgress:
+          type: array
+          items: { $ref: "#/components/schemas/ChapterProgress" }
+    Activity:
+      type: object
+      required: [label, detail, time, kind]
+      properties:
+        label: { type: string }
+        detail: { type: string }
+        time: { type: string }
+        kind: { type: string, enum: [lesson, knowledge, practice, system] }
+    ChapterProgress:
+      type: object
+      required: [name, completed, total, color]
+      properties:
+        name: { type: string }
+        completed: { type: number }
+        total: { type: number }
+        color: { type: string }
 

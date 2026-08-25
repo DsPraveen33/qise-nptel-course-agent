@@ -1,0 +1,1 @@
+- [Course automation safety](course-automation-safety.md) — keep automation visibly paused until live selectors are verified; only website-confirmed completion counts.

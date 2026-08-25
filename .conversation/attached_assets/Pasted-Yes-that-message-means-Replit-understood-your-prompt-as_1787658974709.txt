@@ -1,0 +1,671 @@
+Yes — that message means **Replit understood your prompt as a specification, but it did not actually build the project**. The important part is:
+
+> “It is a specification—not the completed project—and the QISe-specific selectors still need to be verified…”
+
+You need to explicitly tell Replit: **stop explaining the specification and start implementing the application.**
+
+Use this as your next Replit prompt:
+
+```text
+IMPORTANT: DO NOT JUST GIVE ME A SPECIFICATION OR EXPLANATION.
+
+I already provided the complete specification.
+
+NOW ACTUALLY BUILD THE PROJECT.
+
+I want a working Windows-compatible Python application, not a plan, not pseudocode, and not an architecture document.
+
+==================================================
+IMPLEMENT THE PROJECT NOW
+==================================================
+
+Create the complete project in the Replit workspace.
+
+Build all required Python files, configuration files, directories, requirements.txt, README.md, and supporting modules.
+
+The application must be runnable with:
+
+python main.py
+
+==================================================
+PHASE 1 — BUILD THE ACTUAL APPLICATION
+==================================================
+
+Implement these modules:
+
+main.py
+config.py
+models.py
+browser_manager.py
+lesson_manager.py
+video_manager.py
+completion_manager.py
+content_manager.py
+knowledge_manager.py
+question_manager.py
+visual_question_manager.py
+quiz_manager.py
+pdf_manager.py
+performance_manager.py
+recovery_manager.py
+progress_manager.py
+logger.py
+selectors.py
+
+Also create:
+
+requirements.txt
+README.md
+progress.json
+
+And:
+
+course_knowledge/
+screenshots/
+logs/
+
+Do not leave empty placeholder files.
+
+Every module must contain real implementation.
+
+==================================================
+PHASE 2 — QISE WEBSITE INTEGRATION
+==================================================
+
+I understand that you cannot guarantee the QISe selectors without inspecting the live website.
+
+Therefore DO NOT STOP THE PROJECT because selectors are unknown.
+
+Instead:
+
+1. Build the complete automation engine.
+2. Create a centralized selectors.py.
+3. Make selectors configurable.
+4. Add selector-debugging functionality.
+5. Add automatic DOM inspection/logging.
+6. Detect relevant buttons/elements using semantic methods where possible.
+7. Clearly mark only the selectors that genuinely require live-site verification.
+
+If the QISe website URL is available in the project/configuration, use it.
+
+If the live site cannot be accessed from Replit, still build the entire application and make the selectors easy for me to configure locally.
+
+DO NOT respond:
+
+"Selectors need to be verified."
+
+Instead BUILD EVERYTHING ELSE and provide the exact location where I need to update selectors.
+
+==================================================
+PHASE 3 — BROWSER
+==================================================
+
+Use Playwright with Chromium.
+
+Default:
+
+HEADLESS = False
+
+The browser must be visible.
+
+The user must log in manually.
+
+Never request or store the user's password.
+
+After opening the website:
+
+Display:
+
+LOGIN REQUIRED
+
+Please log in manually.
+
+After login, wait for the user to press ENTER.
+
+Then verify the logged-in state.
+
+==================================================
+PHASE 4 — COURSE AUTOMATION
+==================================================
+
+Implement:
+
+Course detection
+Lesson detection
+Lesson navigation
+Video detection
+Video playback monitoring
+Natural video completion detection
+Completion button detection
+Completion verification
+Next lesson detection
+Progress persistence
+Resume functionality
+Error recovery
+
+The system must NOT fake completion.
+
+Never:
+
+- Seek to the end.
+- Change currentTime.
+- Fake watch time.
+- Inject completion events.
+- Modify server state.
+- Bypass CAPTCHA.
+- Bypass authentication.
+- Bypass DRM.
+- Intercept protected media.
+- Modify hidden APIs.
+
+Only normal UI/browser interaction.
+
+==================================================
+PHASE 5 — LESSON STATE MACHINE
+==================================================
+
+Implement:
+
+STARTING
+LOGIN_REQUIRED
+READY
+DETECTING_LESSON
+LOADING_LESSON
+STARTING_VIDEO
+PLAYING_VIDEO
+VIDEO_COMPLETED
+WAITING_FOR_COMPLETION
+COMPLETING_LESSON
+VERIFYING_COMPLETION
+PROCESSING_CONTENT
+GENERATING_KNOWLEDGE
+GENERATING_QUESTIONS
+GENERATING_VISUALS
+SAVING_PROGRESS
+LOADING_NEXT_LESSON
+PAUSED_MANUAL_ACTION
+RECOVERING
+COURSE_COMPLETED
+ERROR
+STOPPED
+
+Only mark a lesson completed after actual website confirmation.
+
+==================================================
+PHASE 6 — PROGRESS
+==================================================
+
+Create robust progress.json handling.
+
+Example:
+
+{
+  "total_lessons": 76,
+  "last_confirmed_lesson": 0,
+  "completed_lessons": [],
+  "current_lesson": 1,
+  "knowledge_processed": [],
+  "questions_generated": [],
+  "visuals_generated": [],
+  "status": "not_started"
+}
+
+Save after every confirmed lesson.
+
+Handle:
+
+- Corrupt JSON
+- Interrupted writes
+- Duplicate lessons
+- Missing progress file
+- Ctrl+C
+- Browser crash
+
+Never lose confirmed progress.
+
+==================================================
+PHASE 7 — CONTENT UNDERSTANDING
+==================================================
+
+After each genuinely completed lesson, process legitimately available educational content.
+
+Possible sources:
+
+- Captions
+- Subtitles
+- Transcript
+- Visible lesson text
+- Slides
+- Course-provided notes
+- Lesson description
+- Visible diagrams
+- Tables
+- Instructor examples
+
+Do not bypass protected content.
+
+The system must extract:
+
+- Concepts
+- Definitions
+- Important points
+- Examples
+- Formulas
+- Variables
+- Algorithms
+- Procedures
+- Problem-solving methods
+- Diagrams
+- Tables
+- Code
+- Outputs
+- Applications
+- Common mistakes
+- Important relationships
+
+==================================================
+PHASE 8 — PERSONAL COURSE KNOWLEDGE BASE
+==================================================
+
+Create:
+
+course_knowledge/
+
+with:
+
+lessons/
+chapters/
+questions/
+quizzes/
+visuals/
+pdfs/
+
+Build a searchable knowledge base.
+
+Allow queries such as:
+
+"Explain Lesson 10."
+
+"What did the instructor teach about TCP?"
+
+"Which lesson explains subnetting?"
+
+"Give me all formulas."
+
+"Summarize Chapter 3."
+
+"Explain this concept according to my course."
+
+"Create revision notes."
+
+==================================================
+PHASE 9 — NPTEL-STYLE QUESTIONS
+==================================================
+
+IMPORTANT:
+
+This is NOT a traditional theory-question generator.
+
+Generate questions similar in learning style to NPTEL technical course assessments.
+
+Focus on:
+
+- Conceptual understanding
+- Application
+- Numerical problems
+- Formula application
+- Multi-step reasoning
+- Scenario-based questions
+- Diagram interpretation
+- Graph interpretation
+- Table/data interpretation
+- Algorithms
+- Programming questions
+- Code/output
+- Debugging
+- Problem solving
+- Higher-order reasoning
+
+Do not simply turn definitions into questions.
+
+==================================================
+PHASE 10 — NEW PROBLEMS
+==================================================
+
+If the instructor demonstrates a solved problem:
+
+Understand the underlying method.
+
+Then generate a NEW problem using:
+
+- Different numbers
+- Different parameters
+- Different scenario
+
+but the same underlying concept.
+
+Verify the generated answer before saving it.
+
+==================================================
+PHASE 11 — QUESTION VALIDATION
+==================================================
+
+Every question must be validated.
+
+Check:
+
+- Supported by lesson
+- Technically correct
+- Sufficient information
+- Correct answer
+- Correct explanation
+- No ambiguity
+
+For numerical questions, recalculate.
+
+For programming questions, verify expected output.
+
+Never save an invalid question.
+
+==================================================
+PHASE 12 — VISUAL QUESTION GENERATION
+==================================================
+
+Generate question images when useful.
+
+Examples:
+
+- Diagram questions
+- Graph questions
+- Table questions
+- Flowcharts
+- Network diagrams
+- Architecture diagrams
+- Mathematical figures
+- Algorithm diagrams
+- Code-output questions
+- Scenario cards
+
+Generate TWO images:
+
+1. Question image
+2. Answer/explanation image
+
+The question image must NOT reveal the answer.
+
+==================================================
+PHASE 13 — QUESTION BANK
+==================================================
+
+Default:
+
+20 questions per lesson.
+
+Adapt the mix to the lesson.
+
+For example:
+
+Programming:
+More code/output/debugging.
+
+Mathematics:
+More numerical problems.
+
+Networking:
+More diagrams, scenarios and calculations.
+
+AI/ML:
+More conceptual, mathematical and application questions.
+
+==================================================
+PHASE 14 — INTERACTIVE QUIZ
+==================================================
+
+Implement:
+
+"Quiz me on Lesson 10."
+
+"Quiz me on Chapter 3."
+
+"Test everything I've learned."
+
+Present one question at a time.
+
+After each answer:
+
+- Correct/incorrect
+- Correct answer
+- Explanation
+- Concept
+- Source lesson
+
+At the end:
+
+Score
+Percentage
+Strong topics
+Weak topics
+Recommended revision
+
+==================================================
+PHASE 15 — ADAPTIVE LEARNING
+==================================================
+
+Track mistakes.
+
+If I repeatedly get a topic wrong:
+
+Generate additional targeted questions.
+
+Example:
+
+Weak topic:
+Subnetting
+
+Generate:
+
+3 basic
+3 application
+2 numerical
+2 visual
+
+Then retest.
+
+==================================================
+PHASE 16 — PDF GENERATION
+==================================================
+
+Implement PDF generation.
+
+Support:
+
+Lesson Summary PDF
+Detailed Notes PDF
+Revision PDF
+Formula PDF
+Question Bank PDF
+Visual Question PDF
+Answer Key PDF
+Chapter PDF
+Complete Course PDF
+Mock Test PDF
+
+Use ReportLab.
+
+==================================================
+PHASE 17 — LOGGING
+==================================================
+
+Implement detailed logging.
+
+Example:
+
+[INFO] Browser started
+[INFO] Login detected
+[INFO] Lesson 1 detected
+[INFO] Video started
+[INFO] Video playing
+[INFO] Video completed naturally
+[INFO] Completion button detected
+[SUCCESS] Lesson 1 completed
+[INFO] Processing lesson content
+[INFO] Knowledge generated
+[INFO] Questions generated
+[INFO] Visual questions generated
+[INFO] Progress saved
+
+Errors must include:
+
+- Lesson
+- URL
+- Error
+- Timestamp
+- Screenshot path
+
+==================================================
+PHASE 18 — MANUAL INTERVENTION
+==================================================
+
+If CAPTCHA, login expiration, required quiz, security challenge, or unknown page state occurs:
+
+PAUSE.
+
+Show:
+
+AUTOMATION PAUSED
+
+Reason: ______
+
+Please complete the required action manually.
+
+Press ENTER to continue.
+
+Never attempt to bypass the challenge.
+
+==================================================
+PHASE 19 — WINDOWS COMPATIBILITY
+==================================================
+
+The final application must work on Windows.
+
+README must contain exact commands:
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+python -m playwright install chromium
+
+python main.py
+
+==================================================
+PHASE 20 — TEST THE CODE
+==================================================
+
+After creating the project, actually inspect and validate all files.
+
+Run:
+
+python -m compileall .
+
+Then fix all syntax/import errors.
+
+Also verify:
+
+- No undefined imports
+- No missing modules
+- No circular imports
+- No invalid Playwright API calls
+- No broken paths
+- No malformed JSON
+- No missing directories
+- Ctrl+C handling
+- Progress saving
+
+Do not tell me the project is complete if compilation fails.
+
+==================================================
+PHASE 21 — IMPORTANT ABOUT QISE SELECTORS
+==================================================
+
+If you cannot access QISe from Replit:
+
+DO NOT STOP.
+
+Create:
+
+selectors.py
+
+with clearly documented configurable selectors.
+
+Also create a selector-debug mode that can print:
+
+- Page title
+- Current URL
+- Buttons
+- Links
+- Video elements
+- Text around completion controls
+- Candidate lesson elements
+
+This will allow me to run the project locally against QISe and update selectors.
+
+The application should fail gracefully if a selector cannot be found.
+
+==================================================
+PHASE 22 — DO NOT RETURN A SPECIFICATION
+==================================================
+
+THIS IS CRITICAL.
+
+I already have the specification.
+
+I am asking you to IMPLEMENT IT.
+
+Your response should NOT simply say:
+
+"I found a detailed prompt."
+
+Your response should NOT say:
+
+"This is a specification."
+
+Your response should NOT stop at:
+
+"Selectors need verification."
+
+Instead:
+
+BUILD THE PROJECT NOW.
+
+Create the files in the workspace.
+
+Install dependencies if possible.
+
+Run validation.
+
+Fix errors.
+
+Then show me:
+
+1. What was built
+2. Project tree
+3. Files created
+4. How to run it
+5. What requires local QISe verification
+6. Exact next step for me
+
+The final result must be an ACTUAL WORKING PROJECT SKELETON WITH REAL IMPLEMENTATION, NOT ANOTHER PROMPT.
+```
+
+### One important point
+
+Replit is right about one thing: **QISe-specific selectors cannot honestly be guaranteed without seeing the actual QISe page DOM.** But that should **not prevent it from building the entire application**.
+
+The correct development sequence is:
+
+**Replit builds the complete engine → you run it locally → selector/debug mode shows the QISe elements → we identify the exact selectors → plug them into `selectors.py` → test one lesson → then run the full 76-lesson workflow.**
+
+That is much better than asking Replit to somehow guess the QISe interface.

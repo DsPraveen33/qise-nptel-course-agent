@@ -1,0 +1,1772 @@
+Yes. Based on **your entire conversation**, the final system you want is not just a course-video automation script. It is a **personal NPTEL-style course learning agent** that:
+
+* Automatically navigates the course using normal UI.
+* Lets you log in manually.
+* Watches each lecture genuinely.
+* Understands the actual lecture content.
+* Extracts transcripts/captions/visible educational material where legitimately available.
+* Creates summaries, detailed notes, revision material and PDFs.
+* Builds a searchable course knowledge base.
+* Generates **NPTEL-style conceptual, numerical, application, problem-solving, diagram, graph, code and scenario questions** from what was actually taught.
+* Generates question images and answer images.
+* Provides interactive quizzes.
+* Tracks your performance and weak topics.
+* Generates targeted practice.
+* Saves everything and resumes safely.
+* Never bypasses CAPTCHA, authentication, quizzes, DRM, completion systems, or security mechanisms.
+
+Here is the **single final prompt** I recommend giving to your coding AI:
+
+# BUILD A COMPLETE NPTEL-STYLE COURSE AUTOMATION + AI LEARNING AGENT
+
+You are an expert Python engineer, Playwright automation developer, AI knowledge-system architect, educational-content processor, PDF generator, and quiz-generation system designer.
+
+Build a COMPLETE, PRODUCTION-QUALITY, MODULAR Python application for my online course website.
+
+The application has TWO major purposes:
+
+1. AUTOMATE REPETITIVE COURSE NAVIGATION USING NORMAL BROWSER/UI INTERACTION.
+2. TURN THE COURSE CONTENT INTO A PERSONAL AI LEARNING PLATFORM THAT CAN UNDERSTAND LECTURES, CREATE NOTES/PDFs, GENERATE NPTEL-STYLE QUESTIONS, CREATE VISUAL QUESTION IMAGES, QUIZ ME, AND ANALYZE MY PERFORMANCE.
+
+This is NOT a simple video-watching bot.
+
+It should become:
+
+COURSE AUTOMATION AGENT
++
+VIDEO CONTENT ANALYZER
++
+COURSE KNOWLEDGE BASE
++
+PERSONAL AI TUTOR
++
+NPTEL-STYLE QUESTION GENERATOR
++
+VISUAL QUESTION GENERATOR
++
+INTERACTIVE QUIZ SYSTEM
++
+REVISION/PDF GENERATOR
++
+PERFORMANCE ANALYZER
+
+==================================================
+
+1. CORE OBJECTIVE
+   ==================================================
+
+I have an online course containing approximately 76 lessons.
+
+The agent should:
+
+1. Open the course website.
+2. Allow me to log in manually.
+3. Detect the current lesson.
+4. Detect available lessons and course structure.
+5. Open the current lesson.
+6. Start the lesson video normally.
+7. Monitor genuine playback.
+8. Wait until the video naturally finishes.
+9. Detect the website's "Complete and Continue" action.
+10. Click it using normal UI interaction.
+11. Verify that the website actually confirms completion.
+12. Verify that the next lesson has loaded.
+13. Save progress immediately.
+14. Process available educational content from the completed lesson.
+15. Build structured lesson knowledge.
+16. Generate summaries and study notes.
+17. Generate NPTEL-style practice questions.
+18. Generate visual question images where useful.
+19. Store the knowledge and questions locally.
+20. Continue to the next lesson.
+21. Recover automatically from temporary errors.
+22. Pause whenever manual intervention is required.
+23. Resume from the last CONFIRMED lesson after interruption.
+24. Allow me to ask questions about everything learned from the course.
+
+The system must prioritize ACTUAL LEARNING over merely completing the course.
+
+==================================================
+2. VERY IMPORTANT: THIS IS NPTEL-STYLE LEARNING
+===============================================
+
+Do NOT treat this as a traditional theory-exam question generator.
+
+The course assessment style should be considered similar to an NPTEL-style technical online course.
+
+Therefore, the system should focus on:
+
+* Conceptual understanding
+* Application
+* Reasoning
+* Numerical problem solving
+* Formula application
+* Multi-step problems
+* Scenario-based questions
+* Diagram interpretation
+* Graph interpretation
+* Tables/data interpretation
+* Algorithms
+* Programming/code questions
+* Output prediction
+* Debugging
+* Identifying the correct method
+* Applying concepts to new situations
+* Understanding worked examples
+* Connecting concepts across lectures
+
+Do NOT simply convert definitions into questions.
+
+The system should understand WHAT was taught and HOW the instructor solved problems.
+
+==================================================
+3. NON-NEGOTIABLE SAFETY AND COURSE RULES
+=========================================
+
+The agent MUST NOT:
+
+* Ask for my password.
+* Store my password.
+* Expose my password.
+* Automatically enter credentials.
+* Bypass authentication.
+* Bypass CAPTCHA.
+* Automatically solve CAPTCHA.
+* Bypass DRM.
+* Download protected video files.
+* Intercept protected media streams.
+* Modify server-side completion records.
+* Modify hidden/internal APIs to mark lessons complete.
+* Manipulate network requests to fake completion.
+* Fake video watch time.
+* Seek directly to the end of required videos.
+* Change video playback position to simulate watching.
+* Accelerate playback to bypass requirements.
+* Inject fake completion events.
+* Modify server state.
+* Skip required quizzes or assessments.
+* Automatically answer required course assessments.
+* Claim a lesson is completed without website confirmation.
+* Automatically skip an uncompleted lesson.
+
+ONLY normal browser/UI interaction is permitted for course navigation.
+
+If human interaction is required:
+
+PAUSE AND WAIT FOR ME.
+
+==================================================
+4. TECHNOLOGY
+=============
+
+Use:
+
+* Python 3.11+
+* Playwright
+* Chromium
+* Windows 10/11 compatibility
+* Headed browser
+* JSON
+* Standard Python logging
+* pathlib
+* dataclasses where useful
+* typing/type hints
+* Modular architecture
+
+Default:
+
+HEADLESS = False
+
+The browser must remain visible.
+
+==================================================
+5. PROJECT STRUCTURE
+====================
+
+Create:
+
+qise_course_agent/
+│
+├── main.py
+├── config.py
+├── models.py
+├── browser_manager.py
+├── lesson_manager.py
+├── video_manager.py
+├── completion_manager.py
+├── content_manager.py
+├── knowledge_manager.py
+├── question_manager.py
+├── visual_question_manager.py
+├── quiz_manager.py
+├── pdf_manager.py
+├── performance_manager.py
+├── recovery_manager.py
+├── progress_manager.py
+├── logger.py
+├── selectors.py
+├── requirements.txt
+├── README.md
+├── progress.json
+├── errors.log
+│
+├── course_knowledge/
+│   ├── course_summary.md
+│   ├── course_index.json
+│   │
+│   ├── lessons/
+│   ├── chapters/
+│   ├── questions/
+│   ├── quizzes/
+│   ├── pdfs/
+│   └── visuals/
+│
+├── screenshots/
+│   ├── lessons/
+│   └── errors/
+│
+└── logs/
+└── agent.log
+
+Every Python file must contain complete working implementation.
+
+Do NOT provide pseudocode.
+
+==================================================
+6. CONFIGURATION
+================
+
+Create config.py.
+
+Include:
+
+COURSE_URL = "YOUR_COURSE_URL"
+
+EXPECTED_TOTAL_LESSONS = 76
+
+HEADLESS = False
+
+DEBUG_MODE = True
+
+MAX_RETRIES = 3
+
+RETRY_DELAYS = [10, 20, 40]
+
+PAGE_TIMEOUT = 30000
+
+VIDEO_CHECK_INTERVAL = 5
+
+MAX_SESSION_TIME = 8 * 60 * 60
+
+QUESTIONS_PER_LESSON = 20
+
+GENERATE_QUESTION_IMAGES = True
+
+GENERATE_PDFS = True
+
+SCREENSHOT_ON_SUCCESS = True
+
+SCREENSHOT_ON_ERROR = True
+
+PERSISTENT_PROFILE = True
+
+Never store:
+
+* Username
+* Password
+* Authentication tokens
+* Cookies
+* Secrets
+
+==================================================
+7. BROWSER MANAGEMENT
+=====================
+
+Create browser_manager.py.
+
+Responsibilities:
+
+* Launch Chromium visibly.
+* Optionally use a persistent profile.
+* Navigate to COURSE_URL.
+* Maintain browser/context/page safely.
+* Detect login state.
+* Detect browser crashes.
+* Detect page crashes.
+* Detect navigation timeouts.
+* Detect temporary network failures.
+* Take screenshots.
+* Keep browser open during manual intervention.
+
+If login is required, display:
+
+==================================================
+LOGIN REQUIRED
+
+Please log in manually in the browser.
+
+Do NOT provide your password to the program.
+
+# After login is complete, return to the terminal and press ENTER.
+
+After ENTER:
+
+1. Verify login.
+2. If successful, continue.
+3. Otherwise remain paused.
+
+Never automate credential entry.
+
+==================================================
+8. LESSON DETECTION
+===================
+
+Create lesson_manager.py.
+
+Detect:
+
+* Current lesson number
+* Current lesson title
+* Current chapter
+* Available lessons
+* Completed lessons if visible
+* Next lesson
+* Actual total lessons
+
+EXPECTED_TOTAL_LESSONS = 76 is only an expectation.
+
+If the website reports a different number, prefer the actual course structure.
+
+Use selector priority:
+
+1. get_by_role()
+2. get_by_label()
+3. get_by_text()
+4. Stable data attributes
+5. Semantic CSS
+6. XPath only when necessary
+
+Avoid fragile generated selectors.
+
+==================================================
+9. SELECTOR SYSTEM
+==================
+
+Create selectors.py.
+
+Centralize selectors for:
+
+* Login detection
+* Course container
+* Lesson list
+* Current lesson
+* Lesson title
+* Lesson number
+* Video
+* Play button
+* Video state
+* Completion button
+* Next lesson
+* Quiz
+* CAPTCHA
+* Login expiration
+* Error page
+
+Support multiple selector candidates.
+
+Do not invent selectors and claim they are verified.
+
+Because the actual QISe DOM may change, clearly mark website-specific selectors as configurable.
+
+==================================================
+10. VIDEO MANAGEMENT
+====================
+
+Create video_manager.py.
+
+Workflow:
+
+1. Locate video.
+2. Confirm it exists.
+3. Start playback using normal UI if required.
+4. Confirm playback started.
+5. Monitor natural playback.
+6. Detect duration/currentTime only when legitimately exposed through normal page behavior.
+7. Wait for natural completion.
+8. Confirm the video actually ended.
+9. Return success only after genuine completion.
+
+NEVER:
+
+* Seek to end.
+* Modify currentTime.
+* Fake playback.
+* Accelerate to bypass requirements.
+* Inject completion events.
+* Manipulate network traffic.
+* Modify server state.
+
+If normal progress information is unavailable, use a conservative waiting strategy.
+
+==================================================
+11. COMPLETION MANAGEMENT
+=========================
+
+Create completion_manager.py.
+
+A lesson is completed ONLY when:
+
+1. Video naturally finishes.
+2. Website completion action becomes available.
+3. Completion action is successfully clicked.
+4. Website changes state.
+5. Next lesson loads OR website explicitly confirms completion.
+
+Only then:
+
+completed = true
+
+and save progress.
+
+Never assume:
+
+VIDEO ENDED = LESSON COMPLETED
+
+Required workflow:
+
+VIDEO NATURALLY ENDS
+↓
+COMPLETION ACTION AVAILABLE
+↓
+CLICK
+↓
+WEBSITE STATE CHANGES
+↓
+NEXT LESSON / CONFIRMATION
+↓
+MARK COMPLETED
+↓
+SAVE PROGRESS
+
+==================================================
+12. PROGRESS MANAGEMENT
+=======================
+
+Create progress_manager.py.
+
+Use progress.json.
+
+Example:
+
+{
+"total_lessons": 76,
+"last_confirmed_lesson": 12,
+"completed_lessons": [1,2,3,4,5,6,7,8,9,10,11,12],
+"current_lesson": 13,
+"status": "running",
+"knowledge_processed": [1,2,3,4,5,6],
+"last_url": "",
+"updated_at": ""
+}
+
+Save progress immediately after every confirmed completion.
+
+Use safe/atomic writes.
+
+Never lose confirmed progress.
+
+==================================================
+13. RESUME
+==========
+
+At startup:
+
+Load progress.json.
+
+If progress exists:
+
+Previous progress found.
+
+Last confirmed lesson: 12
+
+Resume from Lesson 13?
+
+[Y] Resume
+[R] Restart
+[Q] Quit
+
+Restart must require confirmation.
+
+Never accidentally delete progress.
+
+==================================================
+14. ERROR RECOVERY
+==================
+
+Create recovery_manager.py.
+
+For every error:
+
+1. Save progress.
+2. Record lesson.
+3. Record URL.
+4. Record timestamp.
+5. Record error type.
+6. Record retry count.
+7. Take screenshot.
+8. Retry if recoverable.
+9. Pause if manual intervention is required.
+
+Retry:
+
+Attempt 1 → 10 seconds
+Attempt 2 → 20 seconds
+Attempt 3 → 40 seconds
+
+After three failures:
+
+PAUSE.
+
+Never automatically skip an unconfirmed lesson.
+
+==================================================
+15. MANUAL INTERVENTION
+=======================
+
+Manual intervention is required for:
+
+* CAPTCHA
+* Login expiration
+* Required quiz
+* Required assessment
+* Security challenge
+* Unexpected user interaction
+* Unknown page state
+
+Example:
+
+==================================================
+AUTOMATION PAUSED
+
+Lesson: 23/76
+Reason: CAPTCHA detected
+
+Please complete the required action manually.
+
+Press ENTER when finished.
+Press Q to quit.
+================
+
+After ENTER:
+
+Verify the page state and continue.
+
+==================================================
+16. COURSE CONTENT UNDERSTANDING
+================================
+
+This is one of the most important parts of the system.
+
+After a lesson is completed, process the educational content that is legitimately available through the normal course interface.
+
+Possible sources:
+
+* Captions
+* Subtitles
+* Transcript
+* Visible lesson text
+* Slides
+* Course-provided notes
+* Lesson descriptions
+* Visible diagrams
+* Tables
+* Instructor-provided examples
+* Other content explicitly available to the student
+
+Use captions/transcripts as the primary source when available.
+
+Do NOT:
+
+* Bypass DRM.
+* Intercept protected streams.
+* Download protected video.
+* Access hidden/private APIs.
+* Circumvent access controls.
+
+==================================================
+17. CONTENT UNDERSTANDING
+=========================
+
+Do not merely summarize the transcript.
+
+Extract:
+
+* Main concepts
+* Sub-concepts
+* Definitions
+* Intuition
+* Important observations
+* Worked examples
+* Numerical examples
+* Formulas
+* Variables
+* Algorithms
+* Procedures
+* Diagrams
+* Tables
+* Comparisons
+* Code
+* Outputs
+* Problem-solving methods
+* Instructor explanations
+* Common mistakes
+* Important relationships
+* Applications
+
+Most importantly:
+
+UNDERSTAND HOW A PROBLEM IS SOLVED.
+
+==================================================
+18. LESSON KNOWLEDGE
+====================
+
+For every lesson create structured knowledge.
+
+Example:
+
+{
+"lesson_number": 12,
+"title": "...",
+"chapter": "...",
+
+```
+"summary": "...",
+
+"concepts": [],
+
+"definitions": [],
+
+"examples": [],
+
+"formulas": [],
+
+"problem_solving_methods": [],
+
+"algorithms": [],
+
+"diagrams": [],
+
+"code_examples": [],
+
+"important_points": [],
+
+"common_mistakes": [],
+
+"exam_relevant_concepts": [],
+
+"keywords": []
+```
+
+}
+
+Do not invent information.
+
+==================================================
+19. SUMMARY LEVELS
+==================
+
+Generate:
+
+LEVEL 1 — QUICK SUMMARY
+
+Short overview.
+
+LEVEL 2 — DETAILED NOTES
+
+Detailed lesson explanation.
+
+LEVEL 3 — REVISION NOTES
+
+High-value revision material.
+
+LEVEL 4 — COMPLETE LESSON NOTES
+
+Comprehensive representation of the processed content.
+
+==================================================
+20. COURSE KNOWLEDGE BASE
+=========================
+
+Build a searchable course knowledge base.
+
+Store:
+
+* Lessons
+* Chapters
+* Topics
+* Concepts
+* Formulas
+* Examples
+* Problems
+* Questions
+* Visuals
+* PDFs
+
+Create a topic index.
+
+Example:
+
+{
+"deadlock": [24,25,26],
+"scheduling": [10,11,12],
+"memory_management": [30,31]
+}
+
+==================================================
+21. ASK THE COURSE ANYTHING
+===========================
+
+Allow natural-language queries:
+
+"What did Lesson 12 teach?"
+
+"Explain this topic according to my course."
+
+"Which lesson contains subnetting?"
+
+"Explain the method used in the lecture."
+
+"Give me all formulas."
+
+"Give me revision notes."
+
+"Create a PDF."
+
+"Explain this concept with an example."
+
+"Give me questions from everything I learned."
+
+"Quiz me."
+
+Answers must be based on stored course content.
+
+If the information is not found:
+
+"I couldn't find this topic in the processed course content."
+
+Do not fabricate course-specific information.
+
+==================================================
+22. SOURCE-AWARE ANSWERS
+========================
+
+Answers must identify their source.
+
+Example:
+
+Source:
+Lesson 12 — Transport Layer
+
+If multiple lessons contributed:
+
+Sources:
+
+* Lesson 12
+* Lesson 13
+* Lesson 14
+
+Clearly distinguish:
+
+COURSE CONTENT
+
+from
+
+ADDITIONAL EXPLANATION
+
+Never present general AI knowledge as if the instructor taught it.
+
+==================================================
+23. NPTEL-STYLE QUESTION GENERATION
+===================================
+
+Generate questions based on actual processed lecture content.
+
+Do NOT simply convert definitions into MCQs.
+
+Question types:
+
+1. Conceptual MCQ
+2. Numerical problem
+3. Formula application
+4. Multi-step problem
+5. Application-based problem
+6. Scenario-based problem
+7. Graph-based problem
+8. Table/data-based problem
+9. Diagram-based problem
+10. Sequence/process problem
+11. Code/output problem
+12. Debugging problem
+13. Algorithm problem
+14. Case-based problem
+15. Higher-order reasoning problem
+
+==================================================
+24. QUESTION DIFFICULTY
+=======================
+
+Use:
+
+LEVEL 1 — Direct Understanding
+LEVEL 2 — Application
+LEVEL 3 — Analysis
+LEVEL 4 — Problem Solving
+LEVEL 5 — NPTEL-Style Challenge
+
+Difficulty should depend on reasoning complexity, not question length.
+
+==================================================
+25. NEW PROBLEM GENERATION
+==========================
+
+When the lecture contains a worked example:
+
+Do NOT simply copy the example.
+
+Instead:
+
+1. Understand the concept.
+2. Understand the solving method.
+3. Identify variables.
+4. Change values.
+5. Create a new scenario.
+6. Solve the new problem.
+7. Verify the answer.
+8. Explain the solution.
+
+This is extremely important.
+
+The learner should practice the same concept with NEW problems.
+
+==================================================
+26. QUESTION VALIDATION
+=======================
+
+Every question must be validated.
+
+Check:
+
+* Supported by lecture content.
+* Technically correct.
+* Enough information provided.
+* Correct answer verified.
+* Explanation correct.
+* No ambiguity.
+* Appropriate difficulty.
+
+For numerical questions:
+
+* Recalculate answer.
+* Verify units.
+* Verify rounding.
+
+For code questions:
+
+* Verify syntax.
+* Verify output.
+* Check logic.
+
+Do not save invalid questions.
+
+==================================================
+27. QUESTION DISTRIBUTION
+=========================
+
+Default:
+
+20 questions per lesson.
+
+But adapt to content.
+
+Example technical lecture:
+
+5 conceptual
+4 application
+4 numerical/problem-solving
+3 visual/diagram
+2 scenario
+2 higher-order
+
+For programming:
+
+Increase code/output/debugging questions.
+
+For mathematics:
+
+Increase numerical/problem-solving questions.
+
+For networking:
+
+Increase diagrams, scenarios, protocols and calculations.
+
+For AI/ML:
+
+Increase conceptual, mathematical and application questions.
+
+Do NOT force irrelevant question types.
+
+==================================================
+28. QUESTION IMAGE GENERATION
+=============================
+
+Generate question images when visual representation adds value.
+
+Possible visual formats:
+
+* Diagrams
+* Graphs
+* Tables
+* Flowcharts
+* Architecture diagrams
+* Algorithms
+* Networks
+* Data structures
+* Mathematical figures
+* Code snippets
+* Process diagrams
+
+The image must accurately represent the question.
+
+Do not add decorative elements that reduce readability.
+
+==================================================
+29. QUESTION IMAGE TYPES
+========================
+
+Support:
+
+MCQ cards
+Diagram questions
+Graph questions
+Table questions
+Flowchart questions
+Ordering questions
+Matching questions
+True/False cards
+Fill-in-the-blank cards
+Code/output cards
+Scenario cards
+Numerical problem cards
+
+==================================================
+30. QUESTION + ANSWER IMAGES
+============================
+
+For every visual question generate:
+
+VERSION A:
+Question image only.
+
+VERSION B:
+Answer image containing:
+
+* Correct answer
+* Calculation
+* Reasoning
+* Concept used
+* Final result
+* Source lesson
+
+Do not reveal the answer in the question-only image.
+
+==================================================
+31. VISUAL QUESTION QUALITY
+===========================
+
+Images must be:
+
+* Clear
+* Educational
+* Mobile-friendly
+* Easy to read
+* Properly structured
+* Technically accurate
+* Relevant to the lesson
+
+For technical subjects, prefer useful diagrams over decorative artwork.
+
+==================================================
+32. QUESTION STORAGE
+====================
+
+Store:
+
+course_knowledge/questions/
+
+Example:
+
+lesson_012/
+Q001_question.png
+Q001_answer.png
+Q002_question.png
+Q002_answer.png
+
+Also store structured question data.
+
+Example:
+
+{
+"question_id": "L12-Q001",
+"lesson": 12,
+"topic": "...",
+"type": "numerical",
+"difficulty": 4,
+"question": "...",
+"options": [],
+"correct_answer": "...",
+"explanation": "...",
+"source": "Lesson 12"
+}
+
+==================================================
+33. INTERACTIVE NPTEL-STYLE QUIZ
+================================
+
+Allow:
+
+"Quiz me on Lesson 12."
+
+"Start a test from Chapter 3."
+
+"Test me on everything I learned."
+
+The system should present one question at a time.
+
+Example:
+
+Question 1/20
+
+[Question]
+
+A. ...
+B. ...
+C. ...
+D. ...
+
+User answers.
+
+Then:
+
+Correct / Incorrect
+
+Correct Answer:
+...
+
+Explanation:
+...
+
+Concept:
+...
+
+Source:
+Lesson 12
+
+Score:
+1/1
+
+Continue.
+
+==================================================
+34. QUIZ RESULT ANALYSIS
+========================
+
+At the end:
+
+================================
+TEST RESULT
+===========
+
+Score: 16/20
+Percentage: 80%
+
+Conceptual: 90%
+Numerical: 70%
+Application: 80%
+Problem Solving: 75%
+
+Strong Topics:
+...
+
+Weak Topics:
+...
+
+Recommended Revision:
+...
+
+================================
+
+==================================================
+35. ERROR ANALYSIS
+==================
+
+For incorrect answers identify possible error type:
+
+* Concept misunderstanding
+* Formula mistake
+* Calculation mistake
+* Wrong method
+* Incorrect assumption
+* Diagram interpretation
+* Code logic
+* Question misinterpretation
+
+Then recommend the relevant lesson/topic.
+
+==================================================
+36. ADAPTIVE PRACTICE
+=====================
+
+If I repeatedly answer questions incorrectly about a topic:
+
+Automatically generate targeted practice.
+
+Example:
+
+Weak topic:
+SUBNETTING
+
+Generate:
+
+3 basic questions
+3 application questions
+2 numerical problems
+2 visual questions
+
+Then reassess.
+
+==================================================
+37. PDF GENERATION
+==================
+
+Create PDFs on request.
+
+Support:
+
+1. Lesson Summary PDF
+2. Detailed Notes PDF
+3. Revision Notes PDF
+4. Formula PDF
+5. Question Bank PDF
+6. Visual Question PDF
+7. Answer Key PDF
+8. Chapter Summary PDF
+9. Complete Course PDF
+10. Mock Test PDF
+
+Examples:
+
+"Create PDF for Lesson 12."
+
+"Create detailed notes PDF."
+
+"Create Chapter 3 PDF."
+
+"Create complete course PDF."
+
+"Create question bank PDF."
+
+"Create visual quiz PDF."
+
+==================================================
+38. QUESTION BANK PDF
+=====================
+
+Generate:
+
+QUESTION-ONLY PDF
+
+and
+
+ANSWER-KEY PDF
+
+Question-only PDF must not reveal answers.
+
+Include:
+
+* Question number
+* Question
+* Options
+* Diagram/graph/table where applicable
+* Lesson
+* Topic
+* Difficulty
+
+Answer key contains:
+
+* Correct answer
+* Explanation
+* Source lesson
+
+==================================================
+39. COURSE SUMMARY
+==================
+
+Generate course-level summaries containing:
+
+* Course overview
+* Chapter structure
+* Lessons
+* Main topics
+* Important concepts
+* Important formulas
+* Important examples
+* Problem-solving methods
+* Revision points
+* Topic → lesson mapping
+
+==================================================
+40. STOP / RESUME
+=================
+
+Support Ctrl+C safely.
+
+On Ctrl+C:
+
+1. Save confirmed progress.
+2. Save knowledge state.
+3. Log shutdown reason.
+4. Close browser safely.
+5. Exit.
+
+When restarted:
+
+Resume from last confirmed state.
+
+Never mark a partially processed lesson as fully processed unless the required processing actually succeeded.
+
+==================================================
+41. KNOWLEDGE PROCESSING STATUS
+===============================
+
+Track separately:
+
+course_completion
+knowledge_processed
+notes_generated
+questions_generated
+visuals_generated
+
+Example:
+
+{
+"lesson": 12,
+"course_completed": true,
+"knowledge_processed": true,
+"notes_generated": true,
+"questions_generated": true,
+"visuals_generated": true
+}
+
+A lesson can be completed even if knowledge processing failed.
+
+Never falsely claim that content was analyzed.
+
+==================================================
+42. SESSION LIMIT
+=================
+
+MAX_SESSION_TIME = 8 hours.
+
+When reached:
+
+* Finish current confirmed state.
+* Save progress.
+* Save knowledge state.
+* Close browser.
+* Display:
+
+Session time limit reached.
+Progress saved.
+Run the agent again to continue.
+
+==================================================
+43. SCREENSHOTS
+===============
+
+Successful:
+
+screenshots/lessons/lesson_001.png
+
+Errors:
+
+screenshots/errors/error_lesson_023.png
+
+Take screenshots where useful for debugging.
+
+==================================================
+44. LOGGING
+===========
+
+Create:
+
+logs/agent.log
+
+Example:
+
+[13:20:01] [INFO] Browser started
+[13:20:04] [INFO] Login detected
+[13:20:07] [INFO] Lesson 1 detected
+[13:20:08] [INFO] Video started
+[13:25:10] [INFO] Video completed naturally
+[13:25:12] [INFO] Completion action detected
+[13:25:14] [SUCCESS] Lesson 1 completed
+[13:25:16] [INFO] Processing lesson content
+[13:25:20] [INFO] Knowledge extracted
+[13:25:25] [INFO] Questions generated
+[13:25:30] [INFO] Moving to lesson 2
+
+==================================================
+45. DEBUG MODE
+==============
+
+DEBUG_MODE=True:
+
+Show:
+
+* Current URL
+* Lesson
+* Title
+* Buttons
+* Selector attempts
+* Video status
+* Knowledge processing status
+* Question generation status
+* Screenshots
+
+DEBUG_MODE=False:
+
+Minimal terminal output.
+
+==================================================
+46. MAIN ARCHITECTURE
+=====================
+
+Main components:
+
+BrowserManager
+LessonManager
+VideoManager
+CompletionManager
+ContentManager
+KnowledgeManager
+QuestionManager
+VisualQuestionManager
+QuizManager
+PDFManager
+PerformanceManager
+RecoveryManager
+ProgressManager
+Logger
+
+Main pipeline:
+
+```
+                COURSE WEBSITE
+                      │
+                      ▼
+              BROWSER MANAGER
+                      │
+                      ▼
+               LESSON MANAGER
+                      │
+                      ▼
+                VIDEO MANAGER
+                      │
+                      ▼
+            NATURAL COMPLETION
+                      │
+                      ▼
+           COMPLETION MANAGER
+                      │
+                      ▼
+            CONFIRMED LESSON
+                      │
+         ┌────────────┴─────────────┐
+         │                          │
+         ▼                          ▼
+  PROGRESS MANAGER          CONTENT MANAGER
+                                    │
+                                    ▼
+                            KNOWLEDGE MANAGER
+                                    │
+                ┌───────────────────┼──────────────────┐
+                ▼                   ▼                  ▼
+             NOTES              QUESTIONS          TOPICS
+                │                   │                  │
+                ▼                   ▼                  ▼
+              PDFs           VISUAL QUESTIONS       SEARCH
+                │                   │                  │
+                └───────────────────┼──────────────────┘
+                                    ▼
+                              QUIZ MANAGER
+                                    │
+                                    ▼
+                          PERFORMANCE MANAGER
+                                    │
+                                    ▼
+                          TARGETED PRACTICE
+```
+
+==================================================
+47. STATE MACHINE
+=================
+
+Implement explicit states:
+
+STARTING
+LOGIN_REQUIRED
+READY
+DETECTING_LESSON
+LOADING_LESSON
+STARTING_VIDEO
+PLAYING_VIDEO
+VIDEO_COMPLETED
+WAITING_FOR_COMPLETION
+COMPLETING_LESSON
+VERIFYING_COMPLETION
+PROCESSING_CONTENT
+GENERATING_KNOWLEDGE
+GENERATING_QUESTIONS
+GENERATING_VISUALS
+SAVING_PROGRESS
+LOADING_NEXT_LESSON
+PAUSED_MANUAL_ACTION
+RECOVERING
+SESSION_LIMIT_REACHED
+COURSE_COMPLETED
+STOPPED
+ERROR
+
+Do not mark progress during intermediate states.
+
+==================================================
+48. CONFIGURATION VALIDATION
+============================
+
+Before starting:
+
+Validate:
+
+* Python version
+* COURSE_URL
+* Configuration
+* Required directories
+* progress.json
+* Dependencies
+* Playwright
+* Chromium
+
+If invalid:
+
+Display a clear message and exit safely.
+
+==================================================
+49. PROGRESS FILE ROBUSTNESS
+============================
+
+Handle:
+
+* Missing progress.json
+* Empty progress.json
+* Corrupt JSON
+* Interrupted writes
+* Duplicate lesson numbers
+* Invalid lesson numbers
+
+If corrupted:
+
+1. Backup original.
+2. Attempt recovery.
+3. Ask before resetting.
+4. Never silently delete progress.
+
+==================================================
+50. README
+==========
+
+Create a complete README.md covering:
+
+1. Project overview
+2. Architecture
+3. Requirements
+4. Python installation
+5. Virtual environment
+6. Dependency installation
+7. Chromium installation
+8. COURSE_URL configuration
+9. First run
+10. Manual login
+11. Resume
+12. Restart
+13. Video processing
+14. Content extraction
+15. Knowledge base
+16. Question generation
+17. Visual questions
+18. Quiz mode
+19. PDF generation
+20. Performance analysis
+21. Selector customization
+22. Screenshots
+23. Logs
+24. CAPTCHA handling
+25. Quiz handling
+26. Troubleshooting
+27. Safe shutdown
+
+Windows commands:
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+python -m playwright install chromium
+
+python main.py
+
+==================================================
+51. CODE QUALITY
+================
+
+Requirements:
+
+* Type hints
+* Docstrings
+* Clear classes
+* Clear functions
+* Modular architecture
+* Exception handling
+* Logging
+* Maintainable code
+* Windows compatibility
+* No unnecessary dependencies
+* No credentials
+* No fake completion
+* No API manipulation
+* No security bypass
+
+Avoid giant functions and duplicated logic.
+
+==================================================
+52. TESTING AND VALIDATION
+==========================
+
+Before claiming the project is ready:
+
+Check EVERY Python file for:
+
+* Syntax errors
+* Import errors
+* Missing functions
+* Missing classes
+* Circular imports
+* Undefined variables
+* Incorrect Playwright APIs
+* Invalid JSON
+* Incorrect indentation
+* Path problems
+* Dependency problems
+
+Run where possible:
+
+python -m compileall .
+
+Also verify:
+
+* All modules import correctly.
+* All required directories are created.
+* progress.json is valid.
+* Configuration loads.
+* The state machine can initialize.
+* Shutdown handling works.
+* Progress saving works.
+
+Do NOT claim that live QISe selectors work unless actually verified against the website.
+
+==================================================
+53. WEBSITE-SPECIFIC LIMITATION
+===============================
+
+The actual live QISe DOM structure/selectors are not guaranteed to be available.
+
+Therefore:
+
+* Build the complete automation framework.
+* Make website-specific selectors configurable.
+* Do not invent verified selectors.
+* Clearly identify placeholders.
+* Make selector debugging easy.
+* Explain exactly how I can update selectors if the website UI changes.
+
+==================================================
+54. FINAL USER EXPERIENCE
+=========================
+
+The final system should allow me to do this:
+
+I start the program.
+
+The browser opens.
+
+I log in manually.
+
+The agent detects the course.
+
+It finds the current lesson.
+
+It plays the video normally.
+
+It waits for genuine completion.
+
+It completes the lesson through the website's normal UI.
+
+It verifies completion.
+
+It saves progress.
+
+It processes the lesson content.
+
+It understands what was taught.
+
+It creates:
+
+* Summary
+* Detailed notes
+* Revision notes
+* Concepts
+* Examples
+* Formulas
+* Problem-solving methods
+* Questions
+* Visual questions
+* Question images
+* Answer images
+
+Then it moves to the next lesson.
+
+Later I can ask:
+
+"Explain Lesson 15."
+
+"Summarize everything I learned today."
+
+"Create PDF notes."
+
+"Which lesson teaches this concept?"
+
+"Give me NPTEL-style questions."
+
+"Give me numerical problems."
+
+"Give me visual questions."
+
+"Quiz me."
+
+"Test everything I've learned."
+
+"What are my weak topics?"
+
+"Give me revision questions for my weak topics."
+
+The system should answer using the stored course knowledge.
+
+==================================================
+55. FINAL LEARNING LOOP
+=======================
+
+The complete system must implement:
+
+WATCH
+↓
+UNDERSTAND
+↓
+EXTRACT
+↓
+STRUCTURE
+↓
+SUMMARIZE
+↓
+PRACTICE
+↓
+VISUALIZE
+↓
+QUIZ
+↓
+ANALYZE
+↓
+IDENTIFY WEAKNESS
+↓
+TARGETED PRACTICE
+↓
+REVISE
+↓
+RETEST
+
+The goal is NOT simply:
+
+"Finish all 76 videos."
+
+The goal is:
+
+"Finish the course while building a complete personal learning system from the actual course content."
+
+==================================================
+56. FINAL OUTPUT REQUIREMENT
+============================
+
+Do NOT give me only an explanation.
+
+Do NOT give me pseudocode.
+
+Do NOT give me incomplete files.
+
+Generate the complete project.
+
+After implementation:
+
+1. Show complete project tree.
+2. Show all generated files.
+3. Explain architecture.
+4. Explain setup.
+5. Explain Windows installation.
+6. Explain manual login.
+7. Explain video handling.
+8. Explain completion verification.
+9. Explain content extraction.
+10. Explain knowledge processing.
+11. Explain question generation.
+12. Explain visual question generation.
+13. Explain quiz system.
+14. Explain performance analysis.
+15. Explain PDF generation.
+16. Explain progress/resume.
+17. Explain error recovery.
+18. Explain selector customization.
+19. Explain troubleshooting.
+20. Run syntax/import validation.
+21. Fix all detectable errors before declaring the project ready.
+
+MOST IMPORTANT:
+
+The system must NEVER falsely claim that:
+
+* A video was watched when it was not.
+* A lesson was completed when the website did not confirm it.
+* A concept was taught when it was not present in the processed course content.
+* A question is correct without validating its answer.
+* A PDF contains complete content when the source content was unavailable.
+
+Build the system as a reliable, source-aware, NPTEL-style personal learning assistant rather than a simple course completion bot.

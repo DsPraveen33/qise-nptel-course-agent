@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Course Learning Agent"
+description = "A personal course automation and learning workspace that tracks confirmed lessons, turns available course material into structured knowledge, and supports source-aware practice and revision."
+version = "1.0.0"
+id = "artifacts/course-learning-agent"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24831
+
+[services.development]
+run = "pnpm --filter @workspace/course-learning-agent run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/course-learning-agent", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/course-learning-agent/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24831"
+BASE_PATH = "/"
