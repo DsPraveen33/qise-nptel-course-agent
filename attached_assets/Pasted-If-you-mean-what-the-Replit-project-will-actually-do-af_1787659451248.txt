@@ -1,0 +1,404 @@
+If you mean **what the Replit project will actually do after you give it the implementation prompt**, here is the exact workflow in simple terms.
+
+### 1. It opens the course website
+
+The Python program launches a visible Chromium browser using Playwright.
+
+```text
+Python Agent
+     ↓
+Chrome/Chromium
+     ↓
+Your QISe course website
+```
+
+You log in **manually**. The program does not need your password.
+
+---
+
+### 2. It finds your current lesson
+
+Suppose you have 76 lessons and have already completed 12.
+
+It reads the saved `progress.json`:
+
+```text
+Completed: 1–12
+Next: Lesson 13
+```
+
+Then it opens Lesson 13.
+
+---
+
+### 3. It watches the video normally
+
+The agent starts the video through the normal website interface.
+
+It waits for the video to **actually finish**.
+
+It does **not**:
+
+* jump to the end
+* fake watch time
+* modify video position
+* fake completion
+
+So the flow is:
+
+```text
+Play
+ ↓
+Monitor
+ ↓
+Video naturally finishes
+ ↓
+Completion button appears
+ ↓
+Click completion
+ ↓
+Verify website confirms it
+```
+
+---
+
+### 4. It saves the progress
+
+After the website confirms Lesson 13:
+
+```text
+Lesson 13 = COMPLETED
+```
+
+It saves that information.
+
+If your computer crashes afterward, it can resume from Lesson 14 rather than starting from Lesson 1.
+
+---
+
+### 5. This is where your main idea starts
+
+After completing Lesson 13, the system tries to obtain **legitimately available educational content** from that lesson, such as:
+
+* captions
+* transcript
+* subtitles
+* visible lesson text
+* slides
+* course-provided notes
+* visible diagrams
+* examples
+
+Then the AI analyzes it.
+
+For example, if the lecture teaches:
+
+> TCP congestion control
+
+the system extracts things such as:
+
+```text
+Topic:
+TCP Congestion Control
+
+Concepts:
+- Congestion
+- Congestion window
+- Slow start
+- Congestion avoidance
+
+Formulas:
+...
+
+Examples:
+...
+
+Problem-solving methods:
+...
+
+Important observations:
+...
+```
+
+---
+
+### 6. It creates your study material
+
+From that lesson it can produce:
+
+**Quick summary**
+
+**Detailed notes**
+
+**Revision notes**
+
+**Important concepts**
+
+**Formulas**
+
+**Examples**
+
+**Problem-solving methods**
+
+**Course-specific explanations**
+
+And you can later ask:
+
+> "Explain Lesson 13."
+
+or:
+
+> "What did the course teach about congestion control?"
+
+---
+
+### 7. It generates NPTEL-style questions
+
+This is different from simply asking:
+
+> "What is congestion control?"
+
+Instead, if the lecture teaches a calculation or problem-solving method, the system can create a **new problem using the same concept**.
+
+For example:
+
+```text
+The lecture teaches:
+Given X and Y, calculate Z.
+
+        ↓
+
+AI understands the method
+
+        ↓
+
+Creates a NEW problem
+
+        ↓
+
+You solve it
+
+        ↓
+
+AI verifies your answer
+```
+
+It can generate:
+
+* Conceptual MCQs
+* Numerical problems
+* Application questions
+* Multi-step problems
+* Scenario questions
+* Graph questions
+* Table questions
+* Diagram questions
+* Algorithm questions
+* Code/output questions
+* Debugging questions
+
+---
+
+### 8. It generates question images
+
+This is the part you specifically requested.
+
+For example:
+
+![Image](https://images.openai.com/static-rsc-4/msj4iVgGbe7YBk82jYrOlmFXlJBstpV-sWUpyS47qV4HouUW6RFWlg6nStfFdVnXLEbN0wbpMIGMLAf7PCpuMMowGMZxkFanm6TH2fsIcAWw7UGoW3AKcfJbbZe1Wi3DRgVovqrFzkeEyTmJI63SYd8mUUvrx7HM7OPgIAalxCrbvEZFevJzR74C8QF2kcYT?purpose=fullsize)
+
+![Image](https://images.openai.com/static-rsc-4/WhJjq5mVgigfBKKKgUS0ZLFkevT4LN65239dsDzfsnTCar80YiK5pWuXmka4KuQldsa02XK04RNi9Kpxo8mvbAS__y1-4-G2oOBIBBvOl2Lyv0NoeXUTSK5Ko8M_CVasDq9Ikpfd5_Fz2plmh7nP4egd2j63JsK9XZ6e_zQqScmwjWN0WrHQAlr9KXYSH5ro?purpose=fullsize)
+
+![Image](https://images.openai.com/static-rsc-4/BA2SsAdCikVLHwNxYukcXgWLOkVdM62wVRjCoXyusm54oV0xjSGLXTMF6AelhnG5lzbiw27RPr3NLdH8SvCXkF0TasgJoLRC4PfEkLwu4BIOH638V_NEKJrKBsRb4Nh4S9mRGnAlV42qF8RlZ-7n3b4pS5U25hEJdw49D7KbbJ8KCVxO9O6oorZLY51zq0vr?purpose=fullsize)
+
+![Image](https://images.openai.com/static-rsc-4/KGz5JwUIWBJx0VtXDJ5W7SbQcEFMVfr2Z4byWdZGZTD2LPeTwVYg43ic3tEOQUy_xSIAwcT6ns91Tr1xTw1fldSi0Cs7Pwfe7Ar5wWGsgYaXhaOMoB2tYj9YtAJcNQj5MMPrsVzRr_ZfoKgxz8uUs_x7gsPal2QedNDCyXIuBQcwsrrI78s6-IQAoPO-8PIi?purpose=fullsize)
+
+![Image](https://images.openai.com/static-rsc-4/F_kw3IWXFiu6AcbQv6gwyYVNxm-irbjk5PP17jQ0ubdTkIhEiRT6qiHF1Fvpd5BAuntuM3_JdcoENF-9TEIfmcxHdX-kNshfVGSSqo1Ekp_irA9Qq0fPPIxk-eoyZLOfdZ5l4CzfjvFNe0ClJX3mqLtLXkcvah3P8dLyMUSMLkPan6MVXvilmyH-vtiS3uNI?purpose=fullsize)
+
+![Image](https://images.openai.com/static-rsc-4/tOQpWg1cK-IBozDIOQusC_zHgYz_yGF1jLxg-8zf63suAdHlaX6EpWUEhbfo5WCFKSiMGsXLrjYE_rXqQGOgO1SDHfcq6JIPsqjntaDVy-q7FcAklgMQ_y4WgOKMy1jvZBfoJibpdpkrwMFWG9Qrx0fuinqCUWTuD5JPOwdmZAJWu35huOutUFWDpBQa-B9s?purpose=fullsize)
+
+Instead of only giving you text, it can create something like:
+
+```text
+┌──────────────────────────────┐
+│       PRACTICE QUESTION      │
+│                              │
+│ Given the following network: │
+│                              │
+│       [NETWORK DIAGRAM]      │
+│                              │
+│ What is the value of X?      │
+│                              │
+│ A) 10                        │
+│ B) 15                        │
+│ C) 20                        │
+│ D) 25                        │
+│                              │
+│ Topic: Subnetting            │
+│ Difficulty: Level 3          │
+└──────────────────────────────┘
+```
+
+And a **separate answer image**:
+
+```text
+ANSWER
+
+Correct: B
+
+Calculation:
+...
+
+Reasoning:
+...
+
+Concept:
+Subnetting
+
+Source:
+Lesson 13
+```
+
+---
+
+### 9. It can quiz you
+
+You can say:
+
+> "Quiz me on Lesson 13."
+
+Then:
+
+```text
+Question 1/10
+
+...
+
+A
+B
+C
+D
+```
+
+You answer.
+
+It tells you:
+
+```text
+✓ Correct
+
+Explanation:
+...
+
+Concept:
+...
+
+Source:
+Lesson 13
+
+Score: 1/1
+```
+
+Then moves to Question 2.
+
+---
+
+### 10. It identifies your weak areas
+
+Suppose you answer:
+
+```text
+Conceptual       90%
+Numerical        60%
+Application      70%
+Problem Solving  50%
+```
+
+The system can determine:
+
+```text
+WEAK AREA:
+Problem Solving
+
+TOPIC:
+Subnetting
+```
+
+Then generate more practice specifically for that topic.
+
+```text
+3 basic problems
+3 application problems
+2 numerical problems
+2 visual problems
+```
+
+Then test you again.
+
+---
+
+### 11. It can generate PDFs
+
+You could ask:
+
+> "Create Lesson 13 PDF."
+
+It generates notes.
+
+Or:
+
+> "Create question bank."
+
+It generates questions.
+
+Or:
+
+> "Create visual quiz PDF."
+
+It generates the visual questions.
+
+Or:
+
+> "Create complete course PDF."
+
+It combines the processed course knowledge.
+
+---
+
+### 12. Eventually the whole course becomes your AI tutor
+
+The final idea is basically:
+
+```text
+             NPTEL COURSE
+                  │
+                  ▼
+             WATCH LESSON
+                  │
+                  ▼
+          UNDERSTAND CONTENT
+                  │
+        ┌─────────┼─────────┐
+        ▼         ▼         ▼
+      NOTES    QUESTIONS   VISUALS
+        │         │         │
+        └─────────┼─────────┘
+                  ▼
+             QUIZ YOU
+                  │
+                  ▼
+          ANALYZE MISTAKES
+                  │
+                  ▼
+          FIND WEAK TOPICS
+                  │
+                  ▼
+        GENERATE MORE PRACTICE
+                  │
+                  ▼
+               RETEST
+```
+
+So **Replit's job is to build the actual software that performs this workflow**.
+
+The only part that may need adjustment after you run it against QISe is the **exact QISe page selectors**—for example, which element represents the video, completion button, next lesson, etc. The rest of the architecture can be built beforehand.
